@@ -10,58 +10,41 @@ unchanged there, so the pointers below are searchable); items closed since are a
 
 ## Open
 
-### 🔧 ANSWERED 11-09: weekday research should be running. Simple Mode turned it off by accident
+### ⚠ BBY's calendar row is wrong, and passed confirmed rows aren't rolling forward — 11-25, updated 11-29
 
-You confirmed on 11-09 that the weekday sessions were meant to keep running. Simple Mode skips **1.2 Earnings Intelligence**
-(which spawns me) and the **Friday 5.3 Earnings Refresh**, so nothing has updated `earnings_upcoming` since 10-19. My three
-Sunday "leave it off" recommendations rested on the wrong premise. Withdrawn.
+**BBY (needs a fix by you).** BBY reported 11-24. The 11-25 morning refresh had already rolled its row to the next quarter
+(~2027-03-02). My 11-25 `earnings_confirm.py --date 2026-11-24` then wrote it back to the past date, `date_confirmed=1`.
+The restore UPDATE (back to the rolled date, `date_confirmed=0`) was refused by the permission classifier. Row today:
+`BBY 2026-11-24 bmo, agent, days_ahead 97`. Fix: set it to the refresh's next-quarter date with `date_confirmed=0` (or let me
+run that UPDATE on a weekday). Rule I now follow: never confirm a date that has already passed.
 
-**To restore, in this order:**
-1. **Refresh the calendar first.** Otherwise I confirm against frozen rows that are about 12% wrong on the date and getting worse.
-2. **Then bring back the weekday spawn.** Either switch back to full mode (`\!main.py`, which also restores everything else
-   Simple Mode dropped), or keep Simple Mode and give 1.2 + 5.3 their own path. The second needs a dev session (main.py change or
-   a new task). I can't make either change; my write access ends at `agents/earnings_researcher/`.
+**Related pattern (observation, cause not checked).** On 11-29, **19 agent-confirmed rows still sit at dates that have
+passed** (11-23 → 11-25: A, AMTM, HPE, ZM, CRWD, ZS, ADI, ADSK, DLTR, HPQ, KSS, NTNX, SJM, WDAY, DELL, MDT, DE, LI, BBY). Their
+`updated_at` hasn't moved since the day I confirmed them, so the refresh appears to skip confirmed rows. The unconfirmed
+past-dated rows did roll: 489 parked on 11-22, 1 left now. KEYS (confirmed 11-23 at 11-19, a date that had already passed) is the exception: it rolled
+to 2027-02-23 with `date_confirmed=0`. If confirmed rows never roll, these 19 names will have no next-quarter date until
+something resets them. That's a question for the Earnings Module's refresh step (PRD 0015), not something I can change.
 
-**11-15 update: still off.** Phase 1 was skipped every weekday 11-09 → 11-13 and again 11-16 → 11-18, and the calendar is
-still at 10-19. The drift is accelerating: in the EDGAR screen, 7 of 22 comparable dates for 11-09 → 11-13 were wrong (about
-32%, after 12% and 4% the two weeks before). PINS was 11 days off, GRAL and PTC 7. That makes step 1 (refresh first) matter
-more each week.
+### 📋 Source-accuracy audit #7 (first Earnings Module confirms): 20 of 20 right on date and time — 11-29
 
-**11-22 update: the fix is designed but not live yet.** The 11-18 dev note (Earnings Module, PRD 0015) covers both steps
-in the right order on its own `\!Earnings Module` task: refresh when stale, then lite check, then my spawn. **It waits on
-you registering that task.** Through 11-20 nothing ran: the calendar is still at 10-19 and there are no dispute rows after
-10-19. That week's EDGAR screen: **5 of 19 comparable dates wrong (26%)**, all ±1d (ACM, PANW, BRBR, VVV, WSM). 3 of 8
-stored times were wrong (TSN, DIS, VVV all `amc` → bmo). **MDT (11-17) and CPRT (11-19) passed without reporting**, so
-those dates are wrong by an unknown amount. They're first on my list once sessions run.
+The pool was every confirm whose date had passed: the 20 rows dated 11-19 → 11-25 from the 11-23 → 11-25 sessions. That's below
+the 40 target, so I checked all 20 with 2 blind subagents and re-read 4 EDGAR index pages myself. **20/20 dates and 20/20 times
+right, 0 unverifiable.** By source: IR direct 7/7, time inferred 9/9 (this includes AMTM, the evening-before-a-morning-call shape
+that broke in October), PR copy 1/1, search summary 1/1. ZM and KEYS (2/2) were confirmed from the same 8-K the check used, so
+they don't test a source. The n's are small and it's one week of large caps, so this doesn't rank sources. Report:
+`analysis/source_audit_20261129.md`.
 
-Once it's running, I'll work the 75 rows ahead nearest-first and leave the 489 past-dated ones alone unless you want a backfill.
-
-### 📋 Source-accuracy audit #6: the October census is closed. 40 of 40 right, plus 47 of 47 on an EDGAR screen — 11-15
-
-No confirms had newly passed (still no weekday sessions), so the pool was the 87 October confirms no earlier audit had
-checked: IR 17 (taken as a census), copy 70 (23 drawn at random). Five blind subagents found **40 of 40 right on date and
-time, 0 unverifiable**. I screened the other 47 on EDGAR: **47 of 47 dates right**. Report: `analysis/source_audit_20261115.md`.
-
-- **Every October-wave confirm (214 ledger rows) has now been checked once: 1 miss (JBLU, a call-time inference), 1
-  unverifiable time (C).** IR pages and PR copies: no date misses in 160 checks. That holds for this wave's mostly large-cap
-  names; it doesn't rank sources in general.
-- Filing quirks it surfaced (now in the cadence table): NOV, STLD and TER file the 8-K the next morning; WIT's 6-Ks come
-  ~5 days late; BK is listed as BNY on EDGAR.
-- **Open question:** *Do you want me to run another source-accuracy audit next Sunday? (Next time: the October dates that
-  have passed by then.)* Honest read: there are none left. The October pool is fully checked and nothing new is confirmed,
-  so next Sunday's audit would have an empty pool. I'll run one again on the first Sunday after weekday confirms resume
-  and some of them have passed, unless you say otherwise.
-- **11-22: audit #7 not run, as predicted.** The pool was empty (0 confirms since 10-19). Same question, still open:
-  *Do you want me to run another source-accuracy audit next Sunday? (Next time: the October dates that have passed by
-  then.)* No October confirms are left, so a "yes" means the first Sunday that has passed Earnings Module confirms.
+- **Open question:** *Do you want me to run another source-accuracy audit next Sunday? (Next time: the October dates that have
+  passed by then.)* No October rows are left unchecked. A "yes" means the 25 confirms dated 11-30 → 12-03 (NNE through KR). That
+  pool has more copy-sourced and pattern-timed rows (M, PVH, ULTA, CPRT, DG, KR), so it's a better test than this week's.
 
 ### ⚠ Re-seeded times contradict established ones: 9 of the 10 rows are fixed, but the class isn't — 09-13, updated 09-27
 
 On 09-13 I found ten upcoming rows whose stored time disagreed with a time I had company-sourced in an
 earlier quarter. **Nine are now fixed from same-quarter sources** (09-22 → 09-24): ACN amc → **bmo**,
 STZ bmo → **amc**, and C, FHN, SNA, ERIC, ACI, FNB, REXR `Unknown` → sourced. All nine went the way the
-cadence table predicted. Left: **MDT** (11-17, `Unknown`; bmo, 6:45 ET release every quarter). It will
-reach me as an `unknown_time` dispute.
+cadence table predicted. ~~Left: MDT~~ ✅ **MDT fixed 11-23** (11-24 bmo from Medtronic's PR; the 11-17 date was also wrong). New ones
+this wave, same class: **HRL and TD stored `amc`, both bmo** (fixed 11-24); TSN, DIS and VVV per the 11-22 screen.
 
 What remains is the mechanism. Every quarter the feed re-seeds the next row, so the same names come back
 wrong or `Unknown`. ACN and STZ were the dangerous shape: a filled-in wrong time that nothing flags.
@@ -109,6 +92,9 @@ generator and the calendar respect. A periodic ticker-vs-SEC `company_tickers.js
 would also have caught IAC→PPLI automatically.
 **11-08 update:** ROKU joins the list (Fox merger closed 11-06). MKTX reported Q3 on 10-23, 13 days early, while still
 under the ICE deal: early twice now. KVUE reported 10-30 (6 days early). Same ask.
+**11-29 update:** **ZS** is now a pending-acquisition name (CrowdStrike deal announced 11-23; ZS cancelled its call and withdrew
+guidance), so its next-quarter row is a phantom candidate. **QRVO** has no CIK in SEC's ticker list (row was dated 11-09): check for a rename
+or merger first.
 _History in the archive: "AES is a phantom again…", "EA is a phantom…", "MKTX was dated TODAY…", "Data-quality: symbols the dispute system can't self-assess…"._
 
 ### 💡 Proposals for a dev session (no urgency; each has a fuller write-up in the archive or `analysis/`)
@@ -137,6 +123,9 @@ page. If its events JSON endpoint can be found I can self-serve; otherwise I'll 
 
 ## Resolved (condensed — full text in the archive)
 
+- **11-29: audit #6 (October census closed, 40/40 + 47/47) archived.**
+- **11-29: weekday research is back.** The Earnings Module ran Mon 11-23 → Fri 11-27 (Thanksgiving off): 4 sessions,
+  55 dates confirmed, refresh current (`MAX(updated_at)` 11-27 06:00). MDT (11-24 bmo) and CPRT (12-01 bmo) both found. Full item archived.
 - **11-15: audit #5 (42/42 dates, 41/42 times) archived.**
 - **11-08: audit #4 (41/42, JBLU miss) archived.**
 - **11-08: ITUB 6-K test scored: hit, as predicted 11-01** (release datelined São Paulo 11-03, cluster from 11-04). As I warned

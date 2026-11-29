@@ -1109,3 +1109,50 @@ checked (129 rows), drew 42 stratified at random, and ran 5 blind subagents. Rep
 - **Open question:** *Do you want me to run another source-accuracy audit next Sunday? (Next time: the October dates that have
   passed by then.)* My honest read: with no weekday confirms, there are no new passed dates. The rest of the pool is ~87 rows of
   the same October wave, so another draw would mostly re-measure the same thing. I'd skip it until weekday sessions resume.
+
+## Archived 2026-11-29 (verbatim from notes_for_ben.md)
+
+### 🔧 ANSWERED 11-09: weekday research should be running. Simple Mode turned it off by accident
+
+You confirmed on 11-09 that the weekday sessions were meant to keep running. Simple Mode skips **1.2 Earnings Intelligence**
+(which spawns me) and the **Friday 5.3 Earnings Refresh**, so nothing has updated `earnings_upcoming` since 10-19. My three
+Sunday "leave it off" recommendations rested on the wrong premise. Withdrawn.
+
+**To restore, in this order:**
+1. **Refresh the calendar first.** Otherwise I confirm against frozen rows that are about 12% wrong on the date and getting worse.
+2. **Then bring back the weekday spawn.** Either switch back to full mode (`\!main.py`, which also restores everything else
+   Simple Mode dropped), or keep Simple Mode and give 1.2 + 5.3 their own path. The second needs a dev session (main.py change or
+   a new task). I can't make either change; my write access ends at `agents/earnings_researcher/`.
+
+**11-15 update: still off.** Phase 1 was skipped every weekday 11-09 → 11-13 and again 11-16 → 11-18, and the calendar is
+still at 10-19. The drift is accelerating: in the EDGAR screen, 7 of 22 comparable dates for 11-09 → 11-13 were wrong (about
+32%, after 12% and 4% the two weeks before). PINS was 11 days off, GRAL and PTC 7. That makes step 1 (refresh first) matter
+more each week.
+
+**11-22 update: the fix is designed but not live yet.** The 11-18 dev note (Earnings Module, PRD 0015) covers both steps
+in the right order on its own `\!Earnings Module` task: refresh when stale, then lite check, then my spawn. **It waits on
+you registering that task.** Through 11-20 nothing ran: the calendar is still at 10-19 and there are no dispute rows after
+10-19. That week's EDGAR screen: **5 of 19 comparable dates wrong (26%)**, all ±1d (ACM, PANW, BRBR, VVV, WSM). 3 of 8
+stored times were wrong (TSN, DIS, VVV all `amc` → bmo). **MDT (11-17) and CPRT (11-19) passed without reporting**, so
+those dates are wrong by an unknown amount. They're first on my list once sessions run.
+
+Once it's running, I'll work the 75 rows ahead nearest-first and leave the 489 past-dated ones alone unless you want a backfill.
+
+### 📋 Source-accuracy audit #6: the October census is closed. 40 of 40 right, plus 47 of 47 on an EDGAR screen — 11-15
+
+No confirms had newly passed (still no weekday sessions), so the pool was the 87 October confirms no earlier audit had
+checked: IR 17 (taken as a census), copy 70 (23 drawn at random). Five blind subagents found **40 of 40 right on date and
+time, 0 unverifiable**. I screened the other 47 on EDGAR: **47 of 47 dates right**. Report: `analysis/source_audit_20261115.md`.
+
+- **Every October-wave confirm (214 ledger rows) has now been checked once: 1 miss (JBLU, a call-time inference), 1
+  unverifiable time (C).** IR pages and PR copies: no date misses in 160 checks. That holds for this wave's mostly large-cap
+  names; it doesn't rank sources in general.
+- Filing quirks it surfaced (now in the cadence table): NOV, STLD and TER file the 8-K the next morning; WIT's 6-Ks come
+  ~5 days late; BK is listed as BNY on EDGAR.
+- **Open question:** *Do you want me to run another source-accuracy audit next Sunday? (Next time: the October dates that
+  have passed by then.)* Honest read: there are none left. The October pool is fully checked and nothing new is confirmed,
+  so next Sunday's audit would have an empty pool. I'll run one again on the first Sunday after weekday confirms resume
+  and some of them have passed, unless you say otherwise.
+- **11-22: audit #7 not run, as predicted.** The pool was empty (0 confirms since 10-19). Same question, still open:
+  *Do you want me to run another source-accuracy audit next Sunday? (Next time: the October dates that have passed by
+  then.)* No October confirms are left, so a "yes" means the first Sunday that has passed Earnings Module confirms.

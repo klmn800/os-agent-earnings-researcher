@@ -4,64 +4,69 @@
 > weekly maintenance session (`PROMPT_SUNDAY.md`). Glance here for current
 > state without reading the full research log.
 
-**Last updated:** 2026-11-22 (Sunday maintenance)
+**Last updated:** 2026-11-29 (Sunday maintenance)
 
 ---
 
 ## Needs attention
 
-1. **Weekday research is still off (5th week). The fix waits on you registering the `\!Earnings Module` task** (11-18 dev
-   note, PRD 0015: refresh when stale → lite check → my spawn, weekdays 06:00). Through 11-20 nothing ran: `earnings_upcoming`
-   is still at 10-19 07:22 and there are no dispute rows after 10-19. Last week's EDGAR screen: **5 of 19 comparable dates
-   wrong (26%)**, plus 3 of 8 stored times wrong.
-2. **MDT (DB 11-17) and CPRT (DB 11-19) passed with no earnings release filed.** Their stored dates are wrong. First on my
-   list when sessions resume.
-3. **Source audit:** the pool is empty (no confirms since 10-19; the October census closed 11-15). The next-audit question is
-   open in `notes_for_ben.md`.
-4. **QRVO** has no CIK in SEC's ticker list (row dated 11-09). Check for a rename or merger before anyone researches it.
+1. **BBY's calendar row is wrong (your fix).** It reads 2026-11-24 `confirmed` (days_ahead 97). My 11-25 confirm wrote a past
+   date over the refresh's rolled next-quarter row, and the restore was denied. Set it back to the next-quarter date,
+   `date_confirmed=0`. Details in `notes_for_ben.md`.
+2. **19 confirmed rows are stuck on passed dates (11-23 → 11-25).** The refresh doesn't seem to roll confirmed rows, though KEYS
+   did roll. This is a question for the Earnings Module's refresh step.
+3. **Audit question open:** run audit #8 next Sunday on the 25 confirms dated 11-30 → 12-03?
+4. **Monday's first checks:** DRI, GIS, CAG, FDS, KMX. Their advance notices are overdue against their leads.
 
 ## Open Carry-Overs
 
 | Symbol | DB row | Why open | Next check |
 |--------|--------|----------|------------|
-| MDT | 11-17 | Past DB date, no Item 2.02 filed by 11-22 | First weekday session (≥ 11-23) |
-| CPRT | 11-19 | Past DB date, no Item 2.02 filed by 11-22 | First weekday session (≥ 11-23) |
-| ITUB | next quarter | 11-03 prediction hit, but it rests on a weekday pattern. Hold until a company date is read | Q4 wave (early Feb) |
+| DRI, GIS, CAG, FDS | 12-17 / 12-18 | No notice; ~28–30d leads ⇒ overdue | **11-30** |
+| KMX | 12-17 | No notice; 20d lead (last year 11-25) | **11-30** |
+| GME | 12-08 | No notice (last year 11-28) | **11-30** |
+| ORCL | 12-14 | No Q2 notice (7–9d lead) | 12-01 |
+| UEC | 12-08 | No Q1 FY27 date (7d lead) | 12-01 |
+| ACN | 12-17 | No notice (~16d lead) | 12-01 |
+| JBL | 12-16 | No notice (14d lead) | 12-02 |
+| CTAS, PAYX, LW | 12-17 / 12-18 | No notice (14d lead; LW unknown) | 12-03 |
+| ITUB | 2027-02-03 | Weekday pattern only | early Feb |
 
-**Unresearched:** 75 unconfirmed rows ahead (11-23 → 2027-01-11, 20 due by 11-27), all on dates from the 10-19 feed.
-489 past-dated rows parked.
-**Confirmed-but-upcoming:** none.
+**Confirmed-but-upcoming:** 34 rows, 11-30 → 12-10 (ledger in `memory/research_log.md`). **Unconfirmed ahead:** 702 rows
+(12-08 → 2027-02-25).
 
 ---
 
-## Last Week's Calibration (11-16 → 11-20)
+## Last Week's Calibration (11-23 → 11-27)
 
 | Metric | Value |
 |--------|-------|
-| Sessions | **0 of 5** (Earnings Module not yet registered) |
-| Dates confirmed | **0** (confirm rate n/a) |
-| Confirmed rows that came due | 0 (none were left) |
-| Carry-over skips scored | 0 due (ITUB's next check is February) |
+| Sessions | **4 of 4** trading days (Thanksgiving off) |
+| Dates confirmed | **55** (15 / 35 / 4 / 1); 11-23 left 33 rows unreached, picked up 11-24 |
+| Corrections caught | 5 dates (KEYS, CRWD, ZS, MDT, CPRT), 9 times |
+| Carry-over skips scored | MDT, CPRT held right (both DB dates wrong); BBY `+364d` hit; ZM/LI/CNM holds later confirmed |
+| Known wrong confirms | **0** (audit #7) |
+| My error | BBY past-date confirm damaged a correct row |
 
-**Unresearched rows, EDGAR screen (11-16 → 11-20, 29 rows):** 19 comparable. **14 dates right, 5 wrong**, all ±1d (ACM −1,
-PANW −1, BRBR +1, VVV +1, WSM +1; I read the Item 2.02 sentence for each). UGI looked D+1 but is a next-morning filer, so it
-held. **Times:** TSN, DIS and VVV were stored `amc`, and all three released bmo. 8 foreign 6-K filers had nothing to compare.
-MDT and CPRT haven't reported. Coarse screen, not an audit. File: `analysis/edgar_screen_20261122_1116-1120.tsv`.
+### Source audit #7: 20 of 20 right
 
-**Screen trend (frozen feed), share of comparable dates wrong:** 4% (10-17 → 10-30) → 12% → 32% → 26%. These are small,
-coarse samples. Read the trend as "about a quarter wrong", not as improving.
+Census of every passed confirm (20 < 40 target). 2 blind subagents, 4 rows re-read by me on EDGAR.
 
-### Source audit #7: not run
+| source type | n | date ok | date wrong | time wrong | unverifiable |
+|---|---|---|---|---|---|
+| IR / newsroom direct | 7 | 7 | 0 | 0 | 0 |
+| PR copy | 1 | 1 | 0 | 0 | 0 |
+| search-result summary | 1 | 1 | 0 | 0 | 0 |
+| time inferred (date sourced) | 9 | 9 | 0 | 0 | 0 |
+| post-release 8-K (not independent) | 2 | 2 | 0 | 0 | 0 |
 
-Pool = confirmed rows whose date has passed and haven't been checked. That pool is **0** (all 214 October-wave confirms were
-checked by audits #3 → #6: 1 miss, JBLU; 1 unverifiable, C).
+Small n, one week of large caps, so no source ranking. Report: `analysis/source_audit_20261129.md`.
 
 ---
 
-## Maintenance Bookkeeping (11-22)
+## Maintenance Bookkeeping (11-29)
 
-- **Archived:** 11-01 maintenance entry → fall archive. Ledger still empty.
-- **Memory:** new cadence rows ACM, BRBR, VVV, DIS; notes on TSN, WSM, PANW, UGI, MDT, CPRT. The 11-18 Earnings Module note
-  is in `project_weekday_research_expected.md`.
-- **notes_for_ben:** weekday item → Earnings Module status; audit question carried.
-- **Inbox:** 11-18 note filed to `processed/`; root clean. **Outbox** ≤ 128 lines, no rotation. **MEMORY.md** pointers resolve.
+- **Archived:** 11-08 + 11-15 maintenance entries → fall archive; 19 passed ledger rows → its Appendix A.
+- **Memory:** new `feedback_no_confirm_past_dates.md`; audit stamps on 10 cadence rows; BBY (fall) row.
+- **notes_for_ben:** weekday item resolved; audit #7 + question; BBY/unrolled-rows item; phantom list + ZS, QRVO.
+- **Outbox** ≤ 128 lines, no rotation. **Inbox** root clean. **MEMORY.md** pointers resolve.

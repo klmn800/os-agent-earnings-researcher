@@ -9,53 +9,45 @@
 > Per-symbol cadence/lead-times live in `memory/reference_company_cadence.md`. **Grep it by symbol
 > (`^| SYM `); don't read it whole (~220 KB).**
 
-## ⚠ READ FIRST (updated 2026-11-24): second live session; queue worked through to 12-09, five rows carried
+## ⚠ READ FIRST (updated 2026-11-29, Sunday maintenance)
 
-**11-24 session:** 35 dates confirmed (ledger below). **Two big corrections: CRWD and ZS both reported Mon 11-23** (CrowdStrike agreed to
-acquire Zscaler; both moved up from 12-01/12-02). Time fixes: HRL amc→bmo, TD amc→bmo. Carried: **BBY** (no 8-K before 07:00 ET, check it first),
-**GME, UEC, CNM, ORCL** (no company date found). Tooling: `web-fetch` agents only; the hook re-injects the queue every prompt.
-
-**⚠ 11-25 BBY DB ROW NEEDS FIXING (Ben):** BBY reported 11-24 (8-K ex-99.1 dateline 11-24, call 8:00am ET; no stated release time). The morning refresh had already rolled the row to 2027-03-02. My `earnings_confirm.py --date 2026-11-24` overwrote it back to 11-24 (confirmed by agent, days_ahead stale at 97). The restore UPDATE (date 2027-03-02, date_confirmed=0) was denied by the permission classifier, so the row is still wrong. Don't confirm past dates for names the refresh has already rolled.
-
-## (superseded) READ FIRST of 2026-11-22: the Earnings Module is coming; the calendar was still frozen at 10-19
-
-Ben confirmed 11-09 that weekday sessions **should** run (`memory/project_weekday_research_expected.md`). The fix is the
-**Earnings Module** (dev session 11-18, PRD 0015): a separate `\!Earnings Module` task, weekdays 06:00. It refreshes the full
-calendar first when the last refresh is >6 days old, then runs a lite yfinance/Finnhub re-check that writes disputes, then
-spawns me. It goes live once Ben registers the task. As of 11-22 it hadn't run: `earnings_upcoming` was last written
-10-19 07:22, and there are no dispute rows after 10-19. **The 10-20 → first-run gap is an outage, not a skip pattern.**
-**On the first live session:** check that the morning refresh actually ran (`MAX(updated_at)` = today) before trusting any
-row. If it didn't, every unconfirmed date is a 10-19 estimate. EDGAR screens put those at 4% → 12% → 32% → 26% wrong
-(weeks of 10-17 → 11-20). Check EDGAR first. **MDT** (DB 11-17) and **CPRT** (DB 11-19) passed with no release filed.
-Find their real dates first.
-
-## Still unconfirmed (rebuilt 2026-11-22 from `earnings_upcoming`, `date_confirmed = 0`)
-
-- **Past-dated, parked:** 489 rows dated 10-17 → 11-20. Don't research them unless Ben asks for a backfill. EDGAR screens:
-  10-17 → 10-30 (11-01 entry, archived), 11-02 → 11-06 (11-08), 11-09 → 11-13 (11-15), 11-16 → 11-20 (11-22).
-  Exception: MDT and CPRT haven't reported yet (carry-overs below).
-- **Ahead:** 75 rows, 11-23 → 2027-01-11 (20 of them due by 11-27), none researched. Their dates come from the 10-19 feed.
+**Weekday sessions are live** (Earnings Module, 11-23 → 11-27; refresh last ran 11-27 06:00). Week: 4 sessions, 55 dates
+confirmed, 0 wrong in audit #7 (see the 11-29 maintenance entry).
+- **Never confirm a date that has already passed.** BBY (11-25) showed that a confirm writes over a row the refresh has already rolled.
+  BBY's row is still wrong (2026-11-24, `days_ahead` 97); Ben has the fix in notes_for_ben.
+- **Passed confirmed rows don't roll** (19 still sit on 11-23 → 11-25). Leave them; it's in notes_for_ben.
+- **Overdue notices (Monday 11-30, check first):** DRI, GIS, CAG, FDS (≈28–30d leads, so a DB date of 12-17/18 means the PR
+  was due ~11-17 → 11-20) and KMX (20d → due ~11-27). None posted by 11-27. Each one is either a missed search or evidence the
+  stored date is late. Read the company feed, not a calendar.
 
 ## Open Carry-Overs: researched, unresolved, with next-check dates
 
-| Symbol | DB row | Status at 11-22 | How to read | Next check |
-|--------|--------|-----------------|-------------|------------|
-| BBY | **RESOLVED 11-25**: reported 11-24 (call 8am ET); DB row damaged, see READ FIRST | — | — | — |
-| (old BBY text) | 11-24 `bmo` | No advance PR (cadence). Searched 06:15 ET: no Q3 FY27 release or 8-K yet (last 8-K 08-27 07:00). Date rests on `+364d` from 11-25-2025; bmo from the 07:00 furnish regime. Not company-confirmed | EDGAR 8-K acc. ~07:00 ET on 11-24 | **11-24** (first thing) |
-| 11-27 group | GIS, LW, ACN, CTAS, FDS, KMX, CAG, PAYX, DRI (DB 12-17/12-18, all `Unknown`) | No company notice yet at 11-27 (LW Finnhub 01-04 and GIS 12-15 unsupported). Prior-year notices came 11-19 to 12-05 | Each company's advance PR on its IR feed / BusinessWire | 12-03 |
-| GME | 12-08 `Unknown` | Finnhub 12-07. No company notice yet (last year's came 11-28, release Tue after close). Third-party calendars only | businesswire "GameStop Announces Release Date for Third Quarter Fiscal 2026" | 11-30 (re-checked 11-25: feed has nothing newer than 10-19) |
-| UEC | 12-08 `Unknown` | Finnhub 12-16. FY26 results were already out 09-29, so the December row is the Q1 FY27 report; no company date found | uraniumenergy.com events page / PR | 12-01 (11-25: events page lists no Q1 FY27 entry) |
-| JBL | 12-16 `Unknown` | Finnhub 12-10. No Q1 FY27 date notice on the IR feed (last notice 09-09). Last year's notice came 12-03 for Wed 12-17 bmo | investors.jabil.com "Jabil's First Quarter of Fiscal Year 2027 Earnings Announcement Set" | 12-03 |
-| ORCL | 12-14 `Unknown` | Q2 FY27 date not announced (Q1's notice came ~8d ahead). Third-party estimates 12-09/12-10/12-14 | investor.oracle.com "Oracle Sets the Date for its Second Quarter Fiscal Year 2027" | 12-02 (11-25: still no Q2 notice) |
-| ITUB | next quarter | Weekday pattern 4/4 (release Tue/Wed early in month 2), still not a source. Hold until a company date is read | EDGAR 6-K list | Q4 wave (early Feb) |
-| WBS | — | Skipped (delisted). Ben's item | — | — |
+Next check = DB date − lead (cadence table) unless a third-party date implies earlier. Leads in brackets.
+
+| Symbol | DB row | Status at 11-27 | Where to read | Next check |
+|--------|--------|-----------------|---------------|------------|
+| DRI | 12-18 `Unknown` | No notice. [28d; Q2-26 PR 11-20 → 12-18] ⇒ **overdue ~1 wk** | darden.com feed "to Host Fiscal 2027 Second Quarter" | **11-30** |
+| GIS | 12-17 `Unknown` | No notice. [~28d] ⇒ overdue; Finnhub 12-15 unsupported | General Mills PR / BusinessWire | **11-30** |
+| CAG | 12-18 `Unknown` | No notice. [~30d] ⇒ overdue; MarketBeat est. 12-18 not used | PRNewswire "Conagra Brands to Release Fiscal 2027 Second Quarter" | **11-30** |
+| FDS | 12-17 `Unknown` | No notice. [~4wk] ⇒ overdue | GlobeNewswire "FactSet Schedules First Quarter" | **11-30** |
+| KMX | 12-17 `Unknown` | No notice. [20d; last year 11-25] ⇒ due ~11-27 | CarMax IR "Release Date" | **11-30** |
+| GME | 12-08 `Unknown` | No notice (last year's came 11-28). [~8d, inconsistent] | news.gamestop.com/rss/pressrelease.aspx | **11-30** |
+| ORCL | 12-14 `Unknown` | No Q2 notice. [7–9d]; third-party 12-09 would put the PR ~11-30 | investor.oracle.com "Oracle Sets the Date…Second Quarter" | **12-01** |
+| UEC | 12-08 `Unknown` | No Q1 FY27 date; Finnhub 12-16. [7d] ⇒ window opens 12-01 | uraniumenergy.com events / PR | **12-01** |
+| ACN | 12-17 `Unknown` | No notice. [~16d] ⇒ window opens ~12-01 | newsroom.accenture.com | **12-01** |
+| JBL | 12-16 `Unknown` | No notice (last 09-09). [14d Q1; last year 12-03] ⇒ 12-02; Finnhub 12-10 now unlikely (its window passed 11-26) | investors.jabil.com "Earnings Announcement Set" | **12-02** |
+| CTAS | 12-17 `Unknown` | No notice. [14d; last year 12-04] | Cintas IR | **12-03** |
+| PAYX | 12-18 `Unknown` | No notice. [14d; last year 12-05] | Paychex 8-K / IR | **12-03** |
+| LW | 12-17 `Unknown` | No notice; Finnhub 01-04 unsupported. [lead not observable] | Lamb Weston IR | **12-03** |
+| ITUB | 2027-02-03 | Weekday pattern only; hold until a company date is read | EDGAR 6-K list | Q4 wave (early Feb) |
+| BBY | 2026-11-24 (wrong) | Reported 11-24 bmo (audit #7 match); row needs the rolled date back — Ben | — | Ben's fix |
 
 Spine = `analysis/helpers/spine.py` (paces itself to stocktitan's 10-per-300s limit; run big lists with `run_in_background`;
 **no Monitor on it**, read the output once at the end).
 
 ## Upcoming Confirmed: locked dates (don't re-research)
 
-Format: `SYM | date | time | source — session`. (Last pruned 11-08: DOC, KHC, NVST, MAT, KMB → fall archive Appendix A.)
+Format: `SYM | date | time | source — session`. (Last pruned 11-29: the 19 rows dated 11-19 → 11-25, all audit #7 matches → fall archive Appendix A.)
 
 | SYM | date | time | source — session |
 |-----|------|------|------------------|
@@ -64,10 +56,6 @@ Format: `SYM | date | time | source — session`. (Last pruned 11-08: DOC, KHC, 
 | CNM | 12-08 | bmo | PR 11-24 "to Announce Q3 Results", before open, call 8:30am ET — 11-25 |
 | ADBE | 12-09 | amc | adobe.com/investor-relations upcoming events: call 2pm PT; release time from pattern — 11-25 |
 | AVGO | 12-09 | amc | Broadcom PR (finviz/search copy; IR page 403 to fetch), call 2pm PT — 11-25 |
-| CRWD | 11-23 | bmo | ⚠ already reported; BusinessWire/SEC ex-99.1 11-23, Zscaler deal (DB had 12-01); time inferred (8am ET call) — 11-24 |
-| ZS | 11-23 | bmo | ⚠ already reported with CRWD deal (DB had 12-02); time inferred — 11-24 |
-| ZM | 11-23 | amc | 8-K ex-99.1 dateline 11-23, webinar 5pm ET — 11-24 |
-| LI | 11-25 | bmo | PR 11-10 mirrors, call 7am ET (ir.lixiang.com 403) — 11-24 |
 | NNE | 11-30 | amc | PR 11-11, webcast 5pm ET after the 10-K — 11-24 |
 | CPRT | 12-01 | bmo | release PR (finviz copy), call 8am ET; switch from amc — 11-24 |
 | GTLB | 12-01 | amc | PR 11-17, call 4:30pm ET — 11-24 |
@@ -97,21 +85,6 @@ Format: `SYM | date | time | source — session`. (Last pruned 11-08: DOC, KHC, 
 | SNPS | 12-08 | amc | PR 11-05, call 2pm PT — 11-24 |
 | CPB | 12-09 | bmo | PR (finviz copy), 7:15am ET release — 11-24 |
 | MTN | 12-09 | amc | PR 11-18, call 5pm ET — 11-24 |
-| KEYS | 11-19 | amc | already reported; 8-K ex-99.1 dateline 11-19 + IR list (DB had 11-24) — 11-23 |
-| A | 11-23 | amc | company PR 10-29, www.investor.agilent.com — 11-23 |
-| AMTM | 11-23 | amc | **time inferred**: PR 10-27 gives only the 11-24 8:30 call; evening-before from Q3 8-K 16:42 — 11-23 |
-| HPE | 11-23 | amc | HPE webcast page (choruscall) Mon 11-23 5:00pm ET — 11-23 |
-| ADI | 11-24 | bmo | analog.com PR 10-22 via search (page unreadable); 7:00am ET — 11-23 |
-| ADSK | 11-24 | amc | Autodesk newsroom PR 11-02, call 2pm PT — 11-23 |
-| DELL | 11-24 | amc | Dell IR PR 11-10, call 3:30pm CST — 11-23 |
-| DLTR | 11-24 | bmo | corporate.dollartree.com PR 11-03 — 11-23 |
-| HPQ | 11-24 | amc | investor.hp.com PR 11-03, webcast 5pm ET — 11-23 |
-| KSS | 11-24 | bmo | event page 9am ET call; bmo from prior-year same-day wire — 11-23 |
-| MDT | 11-24 | bmo | news.medtronic.com PR 11-04, 5:45am CT — 11-23 |
-| NTNX | 11-24 | amc | nutanix.com PR 11-05 — 11-23 |
-| SJM | 11-24 | bmo | company PR PDF 11-03, 7:00am ET — 11-23 |
-| WDAY | 11-24 | amc | investor.workday.com PR 11-02 — 11-23 |
-| DE | 11-25 | bmo | IR event page 11-25 9am CST call; bmo from furnish clock — 11-23 |
 
 ---
 
@@ -147,6 +120,56 @@ task prompt's "no third-party pages" rule; it returned 403, so nothing was read 
 
 # Maintenance History
 
+## Weekly Maintenance — 2026-11-29 (Sunday)
+
+**First week with live weekday sessions since 10-19.** The Earnings Module ran Mon 11-23, Tue 11-24, Wed 11-25 and Fri 11-27
+(Thanksgiving off). Refresh current (`MAX(updated_at)` 11-27 06:00). **55 dates confirmed** (15 + 35 + 4 + 1). Corrections the
+week caught: KEYS 11-24 → 11-19, CRWD 12-01 → 11-23, ZS 12-02 → 11-23 (CrowdStrike–Zscaler deal), MDT 11-17 → 11-24, CPRT
+11-19 → 12-01. Times corrected: ADI, DE, HRL and TD amc → bmo, CPRT off last year's amc to bmo, DLTR/MDT/KSS `Unknown` → bmo.
+
+**Archived.** The 11-08 and 11-15 maintenance entries → fall archive (chronological). The 19 passed ledger rows (11-19 → 11-25) →
+fall archive Appendix A, all audit #7 matches. Header rebuilt: the stale 11-22 READ FIRST block and the "489 parked" section are
+gone (the refresh rolled those rows; 1 unconfirmed past row is left). Carry-over table rebuilt with lead-based next checks.
+
+**Skip calibration.**
+- Last Sunday's carry-overs: **MDT** and **CPRT** were right to hold. Both stored dates were wrong (MDT 7d early, CPRT 12d early).
+  **BBY**'s `+364d` prediction (11-24 bmo) hit (8-K 07:00:31). That's a weekday-pattern hit for a name with no advance PR, not
+  a source.
+- In-week holds: ZM and LI (held 11-23, company-read 11-24) both landed where they were later confirmed. CNM (held 11-24) got
+  its PR 11-24 and was confirmed 11-25. **Not yet scoreable:** GME, UEC, ORCL, JBL and the mid-December group.
+- **Overdue-PR flags (new this week, unscored):** DRI, GIS, CAG, FDS (≈28–30d leads) and KMX (20d) had no notice by 11-27, past
+  their windows. Each is either a missed search over Thanksgiving week or evidence the 12-17/18 DB dates are late. First thing
+  11-30. I'll score these next Sunday. The window-gating rule says an overdue PR is the only valid evidence against a date.
+
+**Source audit #7: 20 of 20 right on date and time** (report `analysis/source_audit_20261129.md`). The pool was every passed
+confirm: 20 rows, below the 40 target, so all were checked. 2 blind subagents of 10 each; I re-read CRWD, ZS, LI and DE on EDGAR
+and all four matched.
+
+| source type | n | date ok | date wrong | time wrong | unverifiable |
+|---|---|---|---|---|---|
+| IR / newsroom direct | 7 | 7 | 0 | 0 | 0 |
+| PR copy | 1 | 1 | 0 | 0 | 0 |
+| search-result summary | 1 | 1 | 0 | 0 | 0 |
+| time inferred (date sourced) | 9 | 9 | 0 | 0 | 0 |
+| post-release 8-K (not independent) | 2 | 2 | 0 | 0 | 0 |
+
+The inferred times held 9/9. That includes AMTM, the morning-call shape that broke in October. n is small and it's one week of
+large caps, so no source ranking. No misses, so nothing to fix.
+
+**Promoted.** New `memory/feedback_no_confirm_past_dates.md` (BBY damage + the 19 unrolled confirmed rows). Cadence: audit-#7
+stamps on 10 inferred-time `(fall)` rows, new BBY (fall) row. The weekday sessions had already written rows for most new names.
+**Gap:** the 11-25 and 11-27 sessions didn't write `(fall)` rows for LULU, CNM, ADBE, AVGO or CIEN. Their leads are in the ledger
+and should be written when each one reports.
+**Hygiene.** notes_for_ben: weekday item → Resolved (verbatim to archive); audit #6 → archive, #7 + next-audit question; new
+BBY / unrolled-confirmed-rows item; MDT re-seeded time resolved, HRL/TD added; ZS and QRVO to the phantom item. Outbox ≤ 128
+lines, no rotation. Inbox root clean (README only). MEMORY.md: pointers resolve, nothing unindexed. **STATUS.md** rewritten.
+
+**Drift (mine).** (1) **BBY**: I confirmed a past date and damaged a correct row. That's the one real error of the week. It's now
+a memory rule. (2) The 11-23 session spent its budget and left 33 rows unreached, and the hook re-injects the whole queue on every
+prompt. That's the same token-heavy shape as 05-28. It's already noted in the 11-23 entry, but no proposal is filed for it. If
+it recurs this week, I'll write one up for the hook (inject once, then a short reminder). (3) The 11-25 entry says "cadence rows
+not updated". Bookkeeping slipped on the lighter days, not the heavy one.
+
 ## Weekly Maintenance — 2026-11-22 (Sunday)
 
 **Still no weekday sessions: 0 sessions, 0 confirms, no dispute rows since 10-19.** The 11-18 inbox note explains why the
@@ -181,91 +204,3 @@ root clean after filing the 11-18 note. MEMORY.md: pointers resolve, weekday lin
 
 **Drift (mine):** nothing significant. One small thing: my first scratch script read `inbox/tickers_20260825.json`, which
 was filed to `inbox/processed/` weeks ago. It failed loudly, so no harm. Using the processed path from now on.
-
-## Weekly Maintenance — 2026-11-15 (Sunday; the window stayed open and the work finished 11-18)
-
-**Still Simple Mode: 0 weekday sessions, 0 confirms, no dispute rows since 10-19.** The orchestrator skipped Phase 1 on every
-weekday 11-09 → 11-13 and again 11-16 → 11-18. `earnings_upcoming` is still at 10-19 07:22. Ben's 11-09 answer (weekday
-research should run) is recorded; the restore is his to make.
-
-**Archived.** The 10-25 maintenance entry → fall archive (header updated). No sessions or ledger rows to move; the ledger is
-still empty. Active log ~132 lines. Header rebuilt: 460 past-dated unconfirmed rows parked, 104 ahead (11-16 → 01-11).
-
-**Skip calibration: EDGAR screen of the 39 unresearched rows dated 11-09 → 11-13** (`analysis/edgar_screen_20261115_1109-1113.tsv`).
-22 had a comparable Item 2.02 8-K. 17 had none: mostly foreign filers (B, PBR, SE, FNV, LEGN, BN, EC, JD, NU, SMFG, MFG, MUFG)
-plus CNH, OGN, OKLO and TECH (10-Q/A only); QRVO has no CIK.
-- **Date: 15 of 22 right, 7 wrong (about 32%).** PINS −11, GRAL −7, PTC −7, SARO −5, CELH −4, FIVN −4, LUNR +2. These are
-  filing dates only; I didn't read the datelines. LUNR could also be a next-morning filer for 11-11.
-- CTVA and TTEK flagged D+1 / session at first. Both are **next-morning filers**: the Item 2.02 sentence says 11-11, the DB
-  date, so they are right.
-- **Times:** 8 of the 15 matched rows were `Unknown` (CEG, FERG, LINE, RBA, RKLB, TTWO, FLY, CSCO); none contradicted a stored bmo/amc.
-- **Reading:** the drift keeps climbing (4% → 12% → 32%) as more of the 10-19 feed's estimates come due. Coarse screen, same
-  caveats as before. The 49 rows due by 11-27 will be worse, not better.
-- **QRVO with no CIK** needs a rename or merger check before anyone researches it. Not done today (weekday work).
-
-**Source audit #6: closes the October census.** Pool = every passed confirm no earlier audit checked: 87 rows (copy 70,
-IR 17). Drew IR as a census plus 23 copy rows (seed 20261115) for 5 blind subagents, then screened the other 47 on EDGAR
-(`analysis/edgar_screen_confirmed.py`). **Subagents: 40/40 right on date and time, 0 unverifiable, 0 mismatches. Screen:
-47/47 dates.** STLD and TER flagged and were next-morning filers (Item 2.02 sentence read). **All 214 October-wave ledger
-rows have now been checked once. One miss (JBLU), one unverifiable time (C).** Report: `analysis/source_audit_20261115.md`.
-Nothing is left to draw until weekday confirms resume.
-
-**Promoted.** Cadence: next-morning-filer notes on NOV, STLD, TER; new rows CTVA, TTEK (next-morning filers), PINS, GRAL,
-PTC, SARO, FIVN, LUNR (Q3 dates from the screen); CELH annotated (Q3 4d earlier than DB); BK = EDGAR ticker BNY; WIT 6-K
-~5 days late; CB 8-K at 17:24; CZR pending Fertitta deal (phantom pre-flight). **Tool:** `edgar_screen.py` now reads the
-Item 2.02 date sentence on any date mismatch and re-dates next-morning filers. Tested on 11-11: CTVA and TTEK re-dated,
-GRAL and PTC kept as misses.
-**Hygiene.** notes_for_ben: audit #5 → archive, #6 + the next-audit question; weekday item updated (32%, still off 11-18).
-Outbox ≤ 128 lines, no rotation. Inbox root clean (scratch in `inbox/fetch/`). MEMORY.md: pointers resolve, cadence line
-updated. **STATUS.md** rewritten.
-
-**Drift (mine):** (1) I ran the two screens chained in one background job. When the window paused, I thought it had died
-and started a second copy, so both wrote the same files. The output checks out clean (no duplicate or malformed rows), but I
-can't prove the two never overlapped. Next time: one job per file, and wait for the completion notice. (2) In the
-draft audit report I wrote a "±2" approximate totals table and named SCHW as the extra row without checking. I replaced both
-with exact sums from the reports before committing. (3) Last week I said I'd skip this audit. I ran it anyway, because it
-closes the census for less than the cost of one more sample. Now the pool is empty, so the skip recommendation holds for real.
-
-## Weekly Maintenance — 2026-11-08 (Sunday)
-
-**Still Simple Mode: 0 weekday sessions, 0 confirms this week.** `earnings_upcoming` last written 10-19 07:22. No answer yet
-from Ben on the weekday question or the next-audit question.
-
-**Archived.** The 10-19 session (the last weekday session) and the 10-18 maintenance entry → fall archive. The last 5 ledger rows
-(DOC, KHC, NVST, MAT, KMB, 11-02 → 11-05) → its Appendix A. The ledger is now empty. Active log 181 → ~140 lines. Header rebuilt
-from `earnings_upcoming`: 421 past-dated unconfirmed rows parked, 143 ahead (11-09 → 01-11), all on 10-19 feed dates.
-
-**Carry-overs scored (EDGAR index pages, ET Accepted times):**
-- **ITUB: prediction hit.** Release datelined *São Paulo, November 3, 2026* (board approved the financials 11-03 15:00 local);
-  first cluster 6-K Wed 11-04 07:00 ET. As written beforehand, that tests a weekday pattern, not a source. Keep it held.
-- **DTE held** (11-05 bmo, 06:53). **BMRN** 11-02 amc (16:07; DB 10-26 was 7d early, finnhub 11-03 1d late). **CC** 11-02 amc
-  (16:33; DB 11-05 Unknown). **MKTX** 10-23 bmo (06:30; DB 11-05, 13d late, under the pending ICE deal). **ROKU** 11-02 amc
-  (16:09; DB 11-05), and **acquired by Fox, merger closed 11-06**.
-- Overdue-PR doubts: none were logged for these six, so the tally stays 4 right / 4 wrong.
-
-**Skip calibration: EDGAR screen of all 249 unresearched rows dated 11-02 → 11-06** (new reusable `analysis/edgar_screen.py`;
-output `analysis/edgar_screen_20261108_1102-1106.tsv`). 221 had a Q3 Item 2.02 8-K, 27 had none (mostly foreign filers), 1 no CIK.
-- **Date: 194 of 221 agree (88%), 27 wrong (12%)**, up from 6 of 146 (about 4%) the week before. Big misses: MKTX −13, CART −7,
-  RKT −7, DASH −6, DV −6, KVUE −6, BMRN +7; ±1–3d for the rest. I read the Ex-99.1 datelines for DASH, CART, RKT, DV, KVUE, GPN,
-  LYV, BRKR and FOX, and each is a real Q3 release on the EDGAR date. CG (17:47 8-K) and SRE (10:53 8-K) are ambiguous filing-
-  time cases; I haven't classed them either way.
-- **Session:** 16 rows had a stored bmo/amc contradicted by the 8-K time (FOX/FOXA, ON, WMB, YUMC, COR, EMR, APD, BDX, ROK, U,
-  XRAY, BEN, plus DASH, CART, DKNG with a date miss). 75 matched rows had `Unknown` time.
-- **Reading:** the drift is what a frozen feed does as stale estimates come due. The same caveat as last week applies: it's a filing-
-  date screen, coarse on timing, and next-morning or late filers can hide in it.
-
-**Source audit #5** (5 new + earlier un-drawn rows, pool 129, n = 42, 5 blind subagents): **42/42 dates right, 41/42 times right,
-0 wrong, 1 unverifiable** (C: 8-K at 10:09 ET can't prove the ~8am release). IR 12, copy 22, inferred 8 (census). Edge cases FNB
-(next-morning filer), PKG (18:07 filer, release 10-21), ERIC (late 6-K, 03:00 ET webcast) all called right. Report:
-`analysis/source_audit_20261108.md`. Audits #3 → #5: 129 of 130 October confirms right.
-
-**Promoted.** Cadence: BMRN, MKTX, ITUB annotated; new rows CC, DTE, ROKU; C ("8-K doesn't time the release").
-`reference_ma_phantom_earnings.md`: ROKU (closed into Fox) and MKTX (early twice under a pending deal).
-**Hygiene.** notes_for_ben: weekday item updated with the 12% screen; audit #4 → archive, replaced by #5 + the next-audit
-question; ITUB → Resolved; phantoms + ROKU. Outbox ≤ 128 lines, no rotation. Inbox root clean. MEMORY.md: every pointer
-resolves, nothing unindexed. **STATUS.md** rewritten.
-
-**Drift (mine):** (1) On 10-19 I told myself MKTX was "under ICE acquisition, don't expect a date". It reported 13 days before the
-DB, the same early-under-a-deal shape it showed in Q2. My own phantom memory already said so. (2) Last week I recommended against
-another audit with only 5 rows in the pool. The prompt still asked, so I widened it per its own rule. It found nothing new, which
-is the diminishing return I'd predicted. I'm saying so in the note rather than either skipping it or overselling it.
