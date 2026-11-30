@@ -26,19 +26,18 @@ Next check = DB date − lead (cadence table) unless a third-party date implies 
 
 | Symbol | DB row | Status at 11-27 | Where to read | Next check |
 |--------|--------|-----------------|---------------|------------|
-| DRI | 12-18 `Unknown` | No notice. [28d; Q2-26 PR 11-20 → 12-18] ⇒ **overdue ~1 wk** | darden.com feed "to Host Fiscal 2027 Second Quarter" | **11-30** |
-| GIS | 12-17 `Unknown` | No notice. [~28d] ⇒ overdue; Finnhub 12-15 unsupported | General Mills PR / BusinessWire | **11-30** |
-| CAG | 12-18 `Unknown` | No notice. [~30d] ⇒ overdue; MarketBeat est. 12-18 not used | PRNewswire "Conagra Brands to Release Fiscal 2027 Second Quarter" | **11-30** |
-| FDS | 12-17 `Unknown` | No notice. [~4wk] ⇒ overdue | GlobeNewswire "FactSet Schedules First Quarter" | **11-30** |
-| KMX | 12-17 `Unknown` | No notice. [20d; last year 11-25] ⇒ due ~11-27 | CarMax IR "Release Date" | **11-30** |
-| GME | 12-08 `Unknown` | No notice (last year's came 11-28). [~8d, inconsistent] | news.gamestop.com/rss/pressrelease.aspx | **11-30** |
-| ORCL | 12-14 `Unknown` | No Q2 notice. [7–9d]; third-party 12-09 would put the PR ~11-30 | investor.oracle.com "Oracle Sets the Date…Second Quarter" | **12-01** |
-| UEC | 12-08 `Unknown` | No Q1 FY27 date; Finnhub 12-16. [7d] ⇒ window opens 12-01 | uraniumenergy.com events / PR | **12-01** |
-| ACN | 12-17 `Unknown` | No notice. [~16d] ⇒ window opens ~12-01 | newsroom.accenture.com | **12-01** |
-| JBL | 12-16 `Unknown` | No notice (last 09-09). [14d Q1; last year 12-03] ⇒ 12-02; Finnhub 12-10 now unlikely (its window passed 11-26) | investors.jabil.com "Earnings Announcement Set" | **12-02** |
-| CTAS | 12-17 `Unknown` | No notice. [14d; last year 12-04] | Cintas IR | **12-03** |
-| PAYX | 12-18 `Unknown` | No notice. [14d; last year 12-05] | Paychex 8-K / IR | **12-03** |
-| LW | 12-17 `Unknown` | No notice; Finnhub 01-04 unsupported. [lead not observable] | Lamb Weston IR | **12-03** |
+| GIS | 12-17 `Unknown` | No notice. [~28d] ⇒ overdue; Finnhub 12-15 unsupported 11-30: HTML list SPA unreadable, search found none; try RSS feed page. | General Mills PR / BusinessWire | **12-01** |
+| CAG | 12-18 `Unknown` | No notice. [~30d] ⇒ overdue; MarketBeat est. 12-18 not used 11-30: IR page 403, search found none; try PRNewswire. | PRNewswire "Conagra Brands to Release Fiscal 2027 Second Quarter" | **12-01** |
+| FDS | 12-17 `Unknown` | No notice. [~4wk] ⇒ overdue 11-30: investor.factset.com 403, search found none; try GlobeNewswire. | GlobeNewswire "FactSet Schedules First Quarter" | **12-01** |
+| KMX | 12-17 `Unknown` | No notice. [20d; last year 11-25] ⇒ due ~11-27 11-30: IR list dynamic, BusinessWire 403, search found none. | CarMax IR "Release Date" | **12-01** |
+| GME | 12-08 `Unknown` | No notice (last year's came 11-28). [~8d, inconsistent] 11-30: feed is 1.24MB, only first 2 items readable; search found none (est. 12-07/08 amc, third-party). | news.gamestop.com/rss/pressrelease.aspx | **12-01** |
+| ORCL | 12-14 `Unknown` | No Q2 notice. [7–9d]; third-party 12-09 would put the PR ~11-30 11-30: feed has no Q2 notice (latest 11-06); last 2 yrs notice came 12-02. | investor.oracle.com "Oracle Sets the Date…Second Quarter" | **12-02** |
+| UEC | 12-08 `Unknown` | No Q1 FY27 date; Finnhub 12-16. [7d] ⇒ window opens 12-01 11-30: events page lists no Q1 FY27 event. | uraniumenergy.com events / PR | **12-01** |
+| ACN | 12-17 `Unknown` | No notice. [~16d] ⇒ window opens ~12-01 11-30: no Q1 FY27 notice (last yr early Dec). | newsroom.accenture.com | **12-02** |
+| JBL | 12-16 `Unknown` | No notice (last 09-09). [14d Q1; last year 12-03] ⇒ 12-02; Finnhub 12-10 now unlikely (its window passed 11-26) 11-30: feed has no Q1 notice (last yr 12-03). | investors.jabil.com "Earnings Announcement Set" | **12-03** |
+| CTAS | 12-17 `Unknown` | No notice. [14d; last year 12-04] 11-30: IR host not resolvable, search found none. | Cintas IR | **12-03** |
+| PAYX | 12-18 `Unknown` | No notice. [14d; last year 12-05] 11-30: IR page has no Q2 notice (newest 10-15). | Paychex 8-K / IR | **12-03** |
+| LW | 12-17 `Unknown` | No notice; Finnhub 01-04 unsupported. [lead not observable] 11-30: IR 403, search found none. | Lamb Weston IR | **12-03** |
 | ITUB | 2027-02-03 | Weekday pattern only; hold until a company date is read | EDGAR 6-K list | Q4 wave (early Feb) |
 | BBY | 2026-11-24 (wrong) | Reported 11-24 bmo (audit #7 match); row needs the rolled date back — Ben | — | Ben's fix |
 
@@ -85,10 +84,19 @@ Format: `SYM | date | time | source — session`. (Last pruned 11-29: the 19 row
 | SNPS | 12-08 | amc | PR 11-05, call 2pm PT — 11-24 |
 | CPB | 12-09 | bmo | PR (finviz copy), 7:15am ET release — 11-24 |
 | MTN | 12-09 | amc | PR 11-18, call 5pm ET — 11-24 |
+| DRI | 12-18 | bmo | company feed PR 11-18 "to Release Fiscal 2027 Second Quarter Results on December 18, 2026"; bmo from 07:00 ET pattern — 11-30 |
 
 ---
 
 # Research Sessions (newest first)
+
+## 2026-11-30 (Mon) 06:12 ET — 13 symbols, 1 confirmed
+
+- **Confirmed:** DRI 12-18 bmo (Darden feed PR 11-18 "to Release Fiscal 2027 Second Quarter Results on December 18, 2026"; Darden releases 07:00 ET, 5/5). Lead 30d.
+- **No official notice found (12):** GME, UEC, JBL, ORCL, GIS, LW, ACN, CAG, CTAS, FDS, KMX, PAYX. Nothing locked. Search results gave only last year's patterns or third-party estimates.
+- **Fetch limits:** CAG, FDS and LW IR pages 403; KMX and GIS lists are JS shells; GME feed is 1.24MB and only 2 items readable; CTAS investors.cintas.com does not resolve. "Not found" there means unread, not absent.
+- **Overdue-notice read:** FDS/GIS/CAG/KMX still unread via an alternate source; if the notice is truly absent by 12-02, the stored 12-17/18 dates are suspect.
+- Next checks updated in the carry-over table.
 
 ## 2026-11-27 (Fri) session (Thanksgiving-week Friday)
 Queue 14. **Confirmed 1: CIEN 12-10 bmo** (company PR "Ciena Announces Reporting Date..." via finviz copy: Thu 12-10 before the open; DB already had it, unchanged). No company notice yet for the other 13 (searched each, only prior-year notices and third-party estimates): GME (last year's came 11-28), UEC, JBL (last year 12-03), ORCL, GIS, LW, ACN, CTAS (last year 12-04), FDS, KMX (last year 11-25), CAG, PAYX (last year 12-05), DRI. Third-party only, not used: CTAS 12-17 (bullstory), CAG 12-18 (MarketBeat est.), ORCL 12-09/10/14. Dispute rows left open. Next check: GME 11-30, UEC 12-01, ORCL 12-02, JBL/CTAS/PAYX 12-03+, mid-Dec group once notices post (GIS, LW, ACN, FDS, KMX, CAG, DRI).
