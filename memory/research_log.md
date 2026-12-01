@@ -26,18 +26,18 @@ Next check = DB date − lead (cadence table) unless a third-party date implies 
 
 | Symbol | DB row | Status at 11-27 | Where to read | Next check |
 |--------|--------|-----------------|---------------|------------|
-| GIS | 12-17 `Unknown` | No notice. [~28d] ⇒ overdue; Finnhub 12-15 unsupported 11-30: HTML list SPA unreadable, search found none; try RSS feed page. | General Mills PR / BusinessWire | **12-01** |
-| CAG | 12-18 `Unknown` | No notice. [~30d] ⇒ overdue; MarketBeat est. 12-18 not used 11-30: IR page 403, search found none; try PRNewswire. | PRNewswire "Conagra Brands to Release Fiscal 2027 Second Quarter" | **12-01** |
-| FDS | 12-17 `Unknown` | No notice. [~4wk] ⇒ overdue 11-30: investor.factset.com 403, search found none; try GlobeNewswire. | GlobeNewswire "FactSet Schedules First Quarter" | **12-01** |
-| KMX | 12-17 `Unknown` | No notice. [20d; last year 11-25] ⇒ due ~11-27 11-30: IR list dynamic, BusinessWire 403, search found none. | CarMax IR "Release Date" | **12-01** |
-| GME | 12-08 `Unknown` | No notice (last year's came 11-28). [~8d, inconsistent] 11-30: feed is 1.24MB, only first 2 items readable; search found none (est. 12-07/08 amc, third-party). | news.gamestop.com/rss/pressrelease.aspx | **12-01** |
-| ORCL | 12-14 `Unknown` | No Q2 notice. [7–9d]; third-party 12-09 would put the PR ~11-30 11-30: feed has no Q2 notice (latest 11-06); last 2 yrs notice came 12-02. | investor.oracle.com "Oracle Sets the Date…Second Quarter" | **12-02** |
-| UEC | 12-08 `Unknown` | No Q1 FY27 date; Finnhub 12-16. [7d] ⇒ window opens 12-01 11-30: events page lists no Q1 FY27 event. | uraniumenergy.com events / PR | **12-01** |
-| ACN | 12-17 `Unknown` | No notice. [~16d] ⇒ window opens ~12-01 11-30: no Q1 FY27 notice (last yr early Dec). | newsroom.accenture.com | **12-02** |
-| JBL | 12-16 `Unknown` | No notice (last 09-09). [14d Q1; last year 12-03] ⇒ 12-02; Finnhub 12-10 now unlikely (its window passed 11-26) 11-30: feed has no Q1 notice (last yr 12-03). | investors.jabil.com "Earnings Announcement Set" | **12-03** |
+| CAG | 12-18 `Unknown` | No notice. [~30d] ⇒ overdue; MarketBeat est. 12-18 not used 11-30: IR page 403, search found none; try PRNewswire. 12-01: PRNewswire p1 has no Q2 notice (newest 11-17; Q1 notice came 08-31 = 30d); IR 403. | PRNewswire "Conagra Brands to Release Fiscal 2027 Second Quarter" | **12-02** |
+| FDS | 12-17 `Unknown` | No notice. [~4wk] ⇒ overdue 11-30: investor.factset.com 403, search found none; try GlobeNewswire. 12-01: GlobeNewswire/investor.factset.com 403, search found none. | GlobeNewswire "FactSet Schedules First Quarter" | **12-02** |
+| KMX | 12-17 `Unknown` | No notice. [20d; last year 11-25] ⇒ due ~11-27 11-30: IR list dynamic, BusinessWire 403, search found none. 12-01: media/IR lists JS-loaded, BusinessWire 403, search found none. | CarMax IR "Release Date" | **12-02** |
+| GME | 12-08 `Unknown` | No notice (last year's came 11-28). [~8d, inconsistent] 11-30: feed is 1.24MB, only first 2 items readable; search found none (est. 12-07/08 amc, third-party). 12-01: feed first ~180KB read, newest item 10-19, no Q3 notice found (rest unread). | news.gamestop.com/rss/pressrelease.aspx | **12-02** |
+| ORCL | 12-14 `Unknown` | No Q2 notice. [7–9d]; third-party 12-09 would put the PR ~11-30 11-30: feed has no Q2 notice (latest 11-06); last 2 yrs notice came 12-02. 12-01: feed newest 11-06, no Q2 notice. | investor.oracle.com "Oracle Sets the Date…Second Quarter" | **12-02** |
+| UEC | 12-08 `Unknown` | No Q1 FY27 date; Finnhub 12-16. [7d] ⇒ window opens 12-01 11-30: events page lists no Q1 FY27 event. 12-01: events + 2026 news archive have no Q1 FY27 notice (newest 11-05); UEC notices ~7d ahead (FY26 Q1 last yr 12-10 bmo 8am PT). | uraniumenergy.com events / PR | **12-02** |
+| ACN | 12-17 `Unknown` | No notice. [~16d] ⇒ window opens ~12-01 11-30: no Q1 FY27 notice (last yr early Dec). 12-01: newsroom stub only, no notice readable; try investor.accenture.com. | newsroom.accenture.com | **12-02** |
+| JBL | 12-16 `Unknown` | No notice (last 09-09). [14d Q1; last year 12-03] ⇒ 12-02; Finnhub 12-10 now unlikely (its window passed 11-26) 11-30: feed has no Q1 notice (last yr 12-03). 12-01: feed newest 10-22, no Q1 notice. | investors.jabil.com "Earnings Announcement Set" | **12-03** |
 | CTAS | 12-17 `Unknown` | No notice. [14d; last year 12-04] 11-30: IR host not resolvable, search found none. | Cintas IR | **12-03** |
-| PAYX | 12-18 `Unknown` | No notice. [14d; last year 12-05] 11-30: IR page has no Q2 notice (newest 10-15). | Paychex 8-K / IR | **12-03** |
-| LW | 12-17 `Unknown` | No notice; Finnhub 01-04 unsupported. [lead not observable] 11-30: IR 403, search found none. | Lamb Weston IR | **12-03** |
+| PAYX | 12-18 `Unknown` | No notice. [14d; last year 12-05] 11-30: IR page has no Q2 notice (newest 10-15). 12-01: IR page newest 10-15, no Q2 notice. | Paychex 8-K / IR | **12-03** |
+| LW | 12-17 `Unknown` | No notice; Finnhub 01-04 unsupported. [lead not observable] 11-30: IR 403, search found none. 12-01: IR 403. | Lamb Weston IR | **12-03** |
+| LEN | 12-15 `amc` (unconfirmed) | 12-01: RSS has no Q4 notice (newest 09-23; Q3 notice came 09-02, ~14d lead, call day after release). | investors.lennar.com/rss/press-releases | **12-01→12-02** |
 | ITUB | 2027-02-03 | Weekday pattern only; hold until a company date is read | EDGAR 6-K list | Q4 wave (early Feb) |
 | BBY | 2026-11-24 (wrong) | Reported 11-24 bmo (audit #7 match); row needs the rolled date back — Ben | — | Ben's fix |
 
@@ -84,11 +84,18 @@ Format: `SYM | date | time | source — session`. (Last pruned 11-29: the 19 row
 | SNPS | 12-08 | amc | PR 11-05, call 2pm PT — 11-24 |
 | CPB | 12-09 | bmo | PR (finviz copy), 7:15am ET release — 11-24 |
 | MTN | 12-09 | amc | PR 11-18, call 5pm ET — 11-24 |
+| GIS | 12-17 | bmo | company RSS PR 11-19 "to Webcast Fiscal 2027 Second Quarter Earnings Results on December 17, 2026" (28d lead); release that morning, Q&A 8am CT — 12-01 |
 | DRI | 12-18 | bmo | company feed PR 11-18 "to Release Fiscal 2027 Second Quarter Results on December 18, 2026"; bmo from 07:00 ET pattern — 11-30 |
 
 ---
 
 # Research Sessions (newest first)
+
+## 2026-12-01 (Tue) — 13 queued, 1 confirmed (GIS)
+
+- **GIS 12-17 bmo confirmed** from the company RSS (`investors.generalmills.com/rss/pressrelease.aspx`): PR 11-19 08:00 ET, 28d lead; Finnhub 12-15 wrong. The HTML list is a JS SPA, so the RSS feed is the readable route.
+- Not found (all searched, feeds read where readable): GME (feed 1.24MB, first ~180KB read, newest 10-19), UEC (no Q1 FY27 notice), JBL, ORCL, LEN (RSS newest 09-23), PAYX (newest 10-15) have no notice; CAG (PRNewswire p1), FDS, LW 403, KMX JS list, ACN stub unreadable. No dates locked on third-party estimates.
+- Method note: no direct WebFetch here, used web-fetch subagents (haiku). Their summaries of large pages are unreliable, so only verbatim text was used.
 
 ## 2026-11-30 (Mon) 06:12 ET — 13 symbols, 1 confirmed
 
