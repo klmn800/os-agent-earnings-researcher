@@ -9,35 +9,30 @@
 > Per-symbol cadence/lead-times live in `memory/reference_company_cadence.md`. **Grep it by symbol
 > (`^| SYM `); don't read it whole (~220 KB).**
 
-## ⚠ READ FIRST (updated 2026-11-29, Sunday maintenance)
+## ⚠ READ FIRST (updated 2026-12-02)
 
-**Weekday sessions are live** (Earnings Module, 11-23 → 11-27; refresh last ran 11-27 06:00). Week: 4 sessions, 55 dates
-confirmed, 0 wrong in audit #7 (see the 11-29 maintenance entry).
 - **Never confirm a date that has already passed.** BBY (11-25) showed that a confirm writes over a row the refresh has already rolled.
   BBY's row is still wrong (2026-11-24, `days_ahead` 97); Ben has the fix in notes_for_ben.
 - **Passed confirmed rows don't roll** (19 still sit on 11-23 → 11-25). Leave them; it's in notes_for_ben.
-- **Overdue notices (Monday 11-30, check first):** DRI, GIS, CAG, FDS (≈28–30d leads, so a DB date of 12-17/18 means the PR
-  was due ~11-17 → 11-20) and KMX (20d → due ~11-27). None posted by 11-27. Each one is either a missed search or evidence the
-  stored date is late. Read the company feed, not a calendar.
+- **"Not found" was wrong for FDS (PR 11-23), KMX (11-24) and TTC (11-23):** posted days before sessions that reported nothing. On 12-02
+  WebSearch `mode: extended` found them, and plain `curl` with a browser UA read company pages and RSS (incl. the whole GME feed).
+  Use both before writing "no notice". `analysis/helpers/spine.py` is the cross-check.
 
 ## Open Carry-Overs: researched, unresolved, with next-check dates
 
 Next check = DB date − lead (cadence table) unless a third-party date implies earlier. Leads in brackets.
 
-| Symbol | DB row | Status at 11-27 | Where to read | Next check |
+| Symbol | DB row | Status at 12-02 | Where to read | Next check |
 |--------|--------|-----------------|---------------|------------|
-| CAG | 12-18 `Unknown` | No notice. [~30d] ⇒ overdue; MarketBeat est. 12-18 not used 11-30: IR page 403, search found none; try PRNewswire. 12-01: PRNewswire p1 has no Q2 notice (newest 11-17; Q1 notice came 08-31 = 30d); IR 403. | PRNewswire "Conagra Brands to Release Fiscal 2027 Second Quarter" | **12-02** |
-| FDS | 12-17 `Unknown` | No notice. [~4wk] ⇒ overdue 11-30: investor.factset.com 403, search found none; try GlobeNewswire. 12-01: GlobeNewswire/investor.factset.com 403, search found none. | GlobeNewswire "FactSet Schedules First Quarter" | **12-02** |
-| KMX | 12-17 `Unknown` | No notice. [20d; last year 11-25] ⇒ due ~11-27 11-30: IR list dynamic, BusinessWire 403, search found none. 12-01: media/IR lists JS-loaded, BusinessWire 403, search found none. | CarMax IR "Release Date" | **12-02** |
-| GME | 12-08 `Unknown` | No notice (last year's came 11-28). [~8d, inconsistent] 11-30: feed is 1.24MB, only first 2 items readable; search found none (est. 12-07/08 amc, third-party). 12-01: feed first ~180KB read, newest item 10-19, no Q3 notice found (rest unread). | news.gamestop.com/rss/pressrelease.aspx | **12-02** |
-| ORCL | 12-14 `Unknown` | No Q2 notice. [7–9d]; third-party 12-09 would put the PR ~11-30 11-30: feed has no Q2 notice (latest 11-06); last 2 yrs notice came 12-02. 12-01: feed newest 11-06, no Q2 notice. | investor.oracle.com "Oracle Sets the Date…Second Quarter" | **12-02** |
-| UEC | 12-08 `Unknown` | No Q1 FY27 date; Finnhub 12-16. [7d] ⇒ window opens 12-01 11-30: events page lists no Q1 FY27 event. 12-01: events + 2026 news archive have no Q1 FY27 notice (newest 11-05); UEC notices ~7d ahead (FY26 Q1 last yr 12-10 bmo 8am PT). | uraniumenergy.com events / PR | **12-02** |
-| ACN | 12-17 `Unknown` | No notice. [~16d] ⇒ window opens ~12-01 11-30: no Q1 FY27 notice (last yr early Dec). 12-01: newsroom stub only, no notice readable; try investor.accenture.com. | newsroom.accenture.com | **12-02** |
-| JBL | 12-16 `Unknown` | No notice (last 09-09). [14d Q1; last year 12-03] ⇒ 12-02; Finnhub 12-10 now unlikely (its window passed 11-26) 11-30: feed has no Q1 notice (last yr 12-03). 12-01: feed newest 10-22, no Q1 notice. | investors.jabil.com "Earnings Announcement Set" | **12-03** |
-| CTAS | 12-17 `Unknown` | No notice. [14d; last year 12-04] 11-30: IR host not resolvable, search found none. | Cintas IR | **12-03** |
-| PAYX | 12-18 `Unknown` | No notice. [14d; last year 12-05] 11-30: IR page has no Q2 notice (newest 10-15). 12-01: IR page newest 10-15, no Q2 notice. | Paychex 8-K / IR | **12-03** |
-| LW | 12-17 `Unknown` | No notice; Finnhub 01-04 unsupported. [lead not observable] 11-30: IR 403, search found none. 12-01: IR 403. | Lamb Weston IR | **12-03** |
-| LEN | 12-15 `amc` (unconfirmed) | 12-01: RSS has no Q4 notice (newest 09-23; Q3 notice came 09-02, ~14d lead, call day after release). | investors.lennar.com/rss/press-releases | **12-01→12-02** |
+| ORCL | 12-14 `Unknown` | No Q2 notice (feed newest 11-06; spine agrees). Last 2 yrs notice came 12-02; PRs post ~16:00 ET. | curl investor.oracle.com/rss/pressrelease.aspx | **12-03** |
+| LEN | 12-15 `amc` (unconfirmed) | No Q4 notice (RSS newest 09-23). Last yr PR 12-03 → release 12-16 amc, call 12-17. Headline names the CALL date. | curl investors.lennar.com/rss/press-releases | **12-03** |
+| GME | 12-08 `Unknown` | Full feed read: newest 10-19, no Q3 notice. Often issues none. Finnhub 12-07. | curl news.gamestop.com/rss/pressrelease.aspx (parse all items) | **12-03** |
+| UEC | 12-08 `Unknown` | Events + news pages: no Q1 FY27 item; spine none. [7d at 07:00 ET] ⇒ no PR by 12-03 makes 12-08/09 unlikely. Finnhub 12-16. | uraniumenergy.com events / news | **12-03** |
+| CAG | 12-18 `Unknown` | No Q2 notice on PRNewswire company page (newest 12-01 reorg) or spine. Overdue (last yr 11-19). MarketScreener/MarketBeat estimates 12-17/18, not used. | curl prnewswire.com/news/conagra-brands,-inc./ | **12-03** |
+| JBL | 12-16 `Unknown` | No Q1 notice (feed newest 10-22; spine none). Last yr 12-03; PRs ~16:10 ET. Third-party 12-10/12-16. | curl investors.jabil.com/rss/pressrelease.aspx | **12-03** |
+| CTAS | 12-17 `Unknown` | No notice; cintas.com/investors shows none; spine none. [14d; last year 12-04] | Cintas IR | **12-03** |
+| PAYX | 12-18 `Unknown` | No Q2 notice (IR newest Sep). [14d; last year 12-05] | curl investor.paychex.com/news-events/press-releases | **12-03** |
+| LW | 12-17 `Unknown` | IR 403; search and spine show no notice. Finnhub 01-04 unsupported. | Lamb Weston IR / extended search | **12-03** |
 | ITUB | 2027-02-03 | Weekday pattern only; hold until a company date is read | EDGAR 6-K list | Q4 wave (early Feb) |
 | BBY | 2026-11-24 (wrong) | Reported 11-24 bmo (audit #7 match); row needs the rolled date back — Ben | — | Ben's fix |
 
@@ -84,12 +79,24 @@ Format: `SYM | date | time | source — session`. (Last pruned 11-29: the 19 row
 | SNPS | 12-08 | amc | PR 11-05, call 2pm PT — 11-24 |
 | CPB | 12-09 | bmo | PR (finviz copy), 7:15am ET release — 11-24 |
 | MTN | 12-09 | amc | PR 11-18, call 5pm ET — 11-24 |
+| TTC | 12-16 | bmo | BW PR 11-23 (financialcontent copy), release ~7:30am CT (DB had amc) — 12-02 |
+| ACN | 12-17 | bmo | PR 12-01 (newsroom + investor FAQ), release before 8am ET call — 12-02 |
+| FDS | 12-17 | bmo | GlobeNewswire PR 11-23 (MenaFN copy), call 9am ET; **time from pattern** — 12-02 |
+| KMX | 12-17 | bmo | PR 11-24 (investors.carmax.com), before the market opens — 12-02 |
 | GIS | 12-17 | bmo | company RSS PR 11-19 "to Webcast Fiscal 2027 Second Quarter Earnings Results on December 17, 2026" (28d lead); release that morning, Q&A 8am CT — 12-01 |
 | DRI | 12-18 | bmo | company feed PR 11-18 "to Release Fiscal 2027 Second Quarter Results on December 18, 2026"; bmo from 07:00 ET pattern — 11-30 |
 
 ---
 
 # Research Sessions (newest first)
+
+## 2026-12-02 (Wed) — 13 queued, 4 confirmed
+
+- **Confirmed:** TTC 12-16 bmo (amc → bmo), ACN 12-17 bmo, FDS 12-17 bmo (time from pattern), KMX 12-17 bmo. ACN/FDS/KMX dispute rows closed; TTC had none.
+- **TTC IR URL not re-saved:** the cached RSS returned 403 today, and the copy I read is on a third-party host.
+- **No notice (9):** GME, UEC, JBL, ORCL, LEN, LW, CAG, CTAS, PAYX. spine run on all 9 showed no earnings-date headline. Several (ORCL, LEN, JBL) are due to post after today's close.
+- **Calibration:** the 11-30 "overdue notice" flags on FDS and KMX were missed searches, not late dates. GIS and DRI were posted too. CAG is the one still unexplained.
+- Method: no subagents; `curl` + WebSearch `extended`.
 
 ## 2026-12-01 (Tue) — 13 queued, 1 confirmed (GIS)
 
