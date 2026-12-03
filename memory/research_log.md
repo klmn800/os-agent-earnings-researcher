@@ -22,17 +22,15 @@
 
 Next check = DB date − lead (cadence table) unless a third-party date implies earlier. Leads in brackets.
 
-| Symbol | DB row | Status at 12-02 | Where to read | Next check |
+| Symbol | DB row | Status at 12-03 | Where to read | Next check |
 |--------|--------|-----------------|---------------|------------|
-| ORCL | 12-14 `Unknown` | No Q2 notice (feed newest 11-06; spine agrees). Last 2 yrs notice came 12-02; PRs post ~16:00 ET. | curl investor.oracle.com/rss/pressrelease.aspx | **12-03** |
-| LEN | 12-15 `amc` (unconfirmed) | No Q4 notice (RSS newest 09-23). Last yr PR 12-03 → release 12-16 amc, call 12-17. Headline names the CALL date. | curl investors.lennar.com/rss/press-releases | **12-03** |
-| GME | 12-08 `Unknown` | Full feed read: newest 10-19, no Q3 notice. Often issues none. Finnhub 12-07. | curl news.gamestop.com/rss/pressrelease.aspx (parse all items) | **12-03** |
-| UEC | 12-08 `Unknown` | Events + news pages: no Q1 FY27 item; spine none. [7d at 07:00 ET] ⇒ no PR by 12-03 makes 12-08/09 unlikely. Finnhub 12-16. | uraniumenergy.com events / news | **12-03** |
-| CAG | 12-18 `Unknown` | No Q2 notice on PRNewswire company page (newest 12-01 reorg) or spine. Overdue (last yr 11-19). MarketScreener/MarketBeat estimates 12-17/18, not used. | curl prnewswire.com/news/conagra-brands,-inc./ | **12-03** |
-| JBL | 12-16 `Unknown` | No Q1 notice (feed newest 10-22; spine none). Last yr 12-03; PRs ~16:10 ET. Third-party 12-10/12-16. | curl investors.jabil.com/rss/pressrelease.aspx | **12-03** |
-| CTAS | 12-17 `Unknown` | No notice; cintas.com/investors shows none; spine none. [14d; last year 12-04] | Cintas IR | **12-03** |
-| PAYX | 12-18 `Unknown` | No Q2 notice (IR newest Sep). [14d; last year 12-05] | curl investor.paychex.com/news-events/press-releases | **12-03** |
-| LW | 12-17 `Unknown` | IR 403; search and spine show no notice. Finnhub 01-04 unsupported. | Lamb Weston IR / extended search | **12-03** |
+| ORCL | 12-14 `Unknown` | No Q2 notice at 06:15 ET (feed newest 11-06; spine, extended search none). Last yr notice 12-02; PRs post ~16:00 ET, so today's is due after close. | curl investor.oracle.com/rss/pressrelease.aspx | **12-04** |
+| GME | 12-08 `Unknown` | Full feed: newest 10-19, no Q3 notice; 8-K 11-25 is litigation only; spine, extended search none. Often issues none. Finnhub 12-07. | curl news.gamestop.com/rss/pressrelease.aspx (parse all items) | **12-04** |
+| UEC | 12-08 `Unknown` | No Q1 FY27 item on events/news pages, spine, EDGAR or search at ~06:30 ET (before the usual 07:00 PR). Last yr's Q1 lead was only 2d, so 12-08/09 is NOT ruled out. Finnhub 12-16. | uraniumenergy.com events / news | **12-04** |
+| CAG | 12-18 `Unknown` | No Q2 notice (PRNewswire page, spine, EDGAR, extended search). Newest company items: investor day 11-09, reorg 12-01. Overdue vs last yr (11-19); unexplained. | curl prnewswire.com/news/conagra-brands,-inc./ | **12-04** |
+| CTAS | 12-17 `Unknown` | No notice at ~06:30 ET (cintas.com newsroom newest webcast PR is 09-09; spine, search none). PR posts ~13:00 ET; 14d for 12-17 = today. | curl cintas.com/about/newsroom/press-releases/ | **12-04** |
+| PAYX | 12-18 `Unknown` | No Q2 notice (IR list newest 10-15). 14d for 12-18 = 12-04, posts ~09:15 ET (after the morning session). | curl investor.paychex.com/news-events/press-releases | **12-04** (again 12-07) |
+| LW | 12-17 `Unknown` | investors./news.lambweston.com 403; spine and extended search show no notice; the 11-12 8-K is a settlement. Finnhub 01-04 unsupported. | extended search / spine / EDGAR CIK 1679273 | **12-04** |
 | ITUB | 2027-02-03 | Weekday pattern only; hold until a company date is read | EDGAR 6-K list | Q4 wave (early Feb) |
 | BBY | 2026-11-24 (wrong) | Reported 11-24 bmo (audit #7 match); row needs the rolled date back — Ben | — | Ben's fix |
 
@@ -80,15 +78,28 @@ Format: `SYM | date | time | source — session`. (Last pruned 11-29: the 19 row
 | CPB | 12-09 | bmo | PR (finviz copy), 7:15am ET release — 11-24 |
 | MTN | 12-09 | amc | PR 11-18, call 5pm ET — 11-24 |
 | TTC | 12-16 | bmo | BW PR 11-23 (financialcontent copy), release ~7:30am CT (DB had amc) — 12-02 |
+| JBL | 12-16 | bmo | company RSS PR 12-02 'Earnings Announcement Set', before the market opens, call 8:30am ET — 12-03 |
+| LEN | 12-16 | amc | company RSS PR 12-02, release after close 12-16, call 12-17 11am ET — 12-03 |
 | ACN | 12-17 | bmo | PR 12-01 (newsroom + investor FAQ), release before 8am ET call — 12-02 |
 | FDS | 12-17 | bmo | GlobeNewswire PR 11-23 (MenaFN copy), call 9am ET; **time from pattern** — 12-02 |
 | KMX | 12-17 | bmo | PR 11-24 (investors.carmax.com), before the market opens — 12-02 |
+| MU | 12-17 | amc | company RSS PR 11-19, call 2:30pm MT; amc from the call time and pattern — 12-03 |
+| NKE | 12-17 | amc | company RSS PR 11-20, release ~1:15pm PT after close — 12-03 |
 | GIS | 12-17 | bmo | company RSS PR 11-19 "to Webcast Fiscal 2027 Second Quarter Earnings Results on December 17, 2026" (28d lead); release that morning, Q&A 8am CT — 12-01 |
 | DRI | 12-18 | bmo | company feed PR 11-18 "to Release Fiscal 2027 Second Quarter Results on December 18, 2026"; bmo from 07:00 ET pattern — 11-30 |
 
 ---
 
 # Research Sessions (newest first)
+
+## 2026-12-03 (Thu) 06:12 ET — 11 queued, 4 confirmed
+
+- **Confirmed (company RSS):** JBL 12-16 bmo (`Unknown` → bmo; Jabil PR 12-02 16:15), LEN 12-16 amc (PR 12-02), MU 12-17 amc (PR 11-19), NKE 12-17 amc (PR 11-20). JBL dispute row closed; LEN/MU/NKE had none.
+- **MU and NKE** had posted two weeks earlier; the queue's MU cached URL was last quarter's PR (now replaced by the feed). `investors.micron.com/rss/pressrelease.aspx` works.
+- **No notice (7):** GME, UEC, ORCL, LW, CAG, CTAS, PAYX. ORCL, CTAS, PAYX and UEC post later in the day than this session. Third-party estimates not used.
+- New route: `cintas.com/about/newsroom/press-releases/` lists the webcast PRs (plain curl, browser UA).
+- SEC submissions JSON checked for LW, CAG, UEC, GME, CTAS: no earnings-date 8-K. Opened: LW 11-12 (settlement), GME 11-25 (litigation), UEC 11-05 (sales agreements). CAG shows no 8-K since 09-30, CTAS none since 10-30.
+- Method: no subagents; `curl` + spine + WebSearch `extended`.
 
 ## 2026-12-02 (Wed) — 13 queued, 4 confirmed
 
