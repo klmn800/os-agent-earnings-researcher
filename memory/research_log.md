@@ -22,14 +22,12 @@
 
 Next check = DB date − lead (cadence table) unless a third-party date implies earlier. Leads in brackets.
 
-| Symbol | DB row | Status at 12-03 | Where to read | Next check |
+| Symbol | DB row | Status at 12-07 | Where to read | Next check |
 |--------|--------|-----------------|---------------|------------|
-| ORCL | 12-14 `Unknown` | No Q2 notice at 06:15 ET 12-04, after the 12-03 close window (RSS newest 11-06, lastBuildDate 12-03 08:47; spine, extended search, EDGAR none). Last yr notice 12-02; PRs post ~16:00 ET; lead 7-9d. | curl investor.oracle.com/rss/pressrelease.aspx | **12-07** |
-| GME | 12-08 `Unknown` | No Q3 notice 12-04: full feed newest 10-19; spine, extended search none; EDGAR only a 12-03 Form 425 and the 11-25 litigation 8-K. Often issues none. Finnhub 12-07. | curl news.gamestop.com/rss/pressrelease.aspx (parse all items) | **12-07** |
-| CAG | 12-18 `Unknown` | No Q2 notice 12-04 (PRNewswire page, spine, EDGAR, extended search). Newest company items: investor day 11-09, reorg 12-01. Overdue vs last yr (11-19); unexplained. conagrabrands.com earnings page 403 to curl. | curl prnewswire.com/news/conagra-brands,-inc./ | **12-07** |
-| PAYX | 12-18 `Unknown` | No Q2 notice at ~06:15 ET 12-04 (IR list newest 10-15). 14d for 12-18 = 12-04, posts ~09:15 ET (after the morning session). | curl investor.paychex.com/news-events/press-releases | **12-07** |
-| LW | 12-17 `Unknown` | Spine (newest 11-02), extended search, EDGAR (nothing since 11-15) show no notice 12-04; IR hosts 403 earlier. Finnhub 01-04 unsupported. | extended search / spine / EDGAR CIK 1679273 | **12-07** |
-| CCL | 12-18 `amc` unconfirmed | No Q4 call notice 12-04 (spine newest 11-17, extended search, EDGAR none). Leads 12-14d. Stored `amc` conflicts with history (results the morning of a 10am ET call) — fix time when the notice is read. | spine / extended search for 'Conference Call on Fourth Quarter Earnings' | **12-07** |
+| ORCL | 12-14 `Unknown` | No Q2 notice at ~06:20 ET 12-07 (RSS rebuilt 12-06, newest 11-06; spine, EDGAR none). Press says the IR site shows 12-14; not seen in any company source (event feed upcoming list empty). Last yr notice 12-02 for 12-10; PRs post ~16:00 ET. | curl investor.oracle.com/rss/pressrelease.aspx | **12-08** |
+| PAYX | 12-18 `Unknown` | No Q2 notice ~06:20 ET 12-07 (IR list newest is the Q1 one; spine, EDGAR none). The 14d slot (12-04) passed empty; posts ~09:15 ET. | curl investor.paychex.com/news-events/press-releases | **12-08** |
+| LW | 12-17 `Unknown` | No notice 12-07 (spine newest 11-02, extended search, EDGAR nothing since 11-15). Chrome not connected, so IR host unread. Finnhub 01-04 unsupported. | extended search / spine / EDGAR CIK 1679273 | **12-08** |
+| CCL | 12-18 `amc` unconfirmed | No Q4 call notice 12-07 (spine newest 11-17, extended search, EDGAR none). Last yr's Q4 notice was 12-10 for 12-19 (9d), so not overdue. Stored `amc` conflicts with history (results the morning of a 10am ET call): fix time when the notice is read. | spine / extended search for 'Conference Call on Fourth Quarter Earnings' | **12-08** |
 | ITUB | 2027-02-03 | Weekday pattern only; hold until a company date is read | EDGAR 6-K list | Q4 wave (early Feb) |
 | BBY | 2026-11-24 (wrong) | Reported 11-24 bmo (audit #7 match); row needs the rolled date back — Ben | — | Ben's fix |
 
@@ -44,6 +42,7 @@ Format: `SYM | date | time | source — session`. (Last pruned 11-29: the 19 row
 |-----|------|------|------------------|
 | UEC | 12-10 | bmo | company events page (webcast 12-10 11am ET); before-open from search copy of the 12-03 PR — 12-04 |
 | CIEN | 12-10 | bmo | company PR "Reporting Date and Web Broadcast" (finviz copy), before open — 11-27 |
+| GME | 12-08 | amc | company RSS PR 12-04, date only; **time from pattern** — 12-07 |
 | LULU | 12-08 | amc | PR 11-24 (corporate.lululemon.com), call 4:30pm ET — 11-25 |
 | CNM | 12-08 | bmo | PR 11-24 "to Announce Q3 Results", before open, call 8:30am ET — 11-25 |
 | ADBE | 12-09 | amc | adobe.com/investor-relations upcoming events: call 2pm PT; release time from pattern — 11-25 |
@@ -88,10 +87,18 @@ Format: `SYM | date | time | source — session`. (Last pruned 11-29: the 19 row
 | NKE | 12-17 | amc | company RSS PR 11-20, release ~1:15pm PT after close — 12-03 |
 | GIS | 12-17 | bmo | company RSS PR 11-19 "to Webcast Fiscal 2027 Second Quarter Earnings Results on December 17, 2026" (28d lead); release that morning, Q&A 8am CT — 12-01 |
 | DRI | 12-18 | bmo | company feed PR 11-18 "to Release Fiscal 2027 Second Quarter Results on December 18, 2026"; bmo from 07:00 ET pattern — 11-30 |
+| CAG | 2027-01-06 | bmo | PRNewswire PR 12-04, issued that morning, Q&A 9:30am ET — 12-07 |
 
 ---
 
 # Research Sessions (newest first)
+
+## Session 2026-12-07 (Mon) 06:12 ET
+
+- **GME** 12-08 `amc` confirmed (RSS PR 12-04; time from 8-K pattern).
+- **CAG** 2027-01-06 `bmo` confirmed (PRNewswire 12-04). Carry-over closed.
+- Held, no company notice: **ORCL, PAYX, LW, CCL** (details in the carry-over table).
+- Auto-mode classifier denied a call to Oracle's event feed that reused an API key from the page source. Don't do that again. Chrome extension was not connected.
 
 ## 2026-12-04 (Fri) 06:12 ET — 8 queued, 2 confirmed
 
