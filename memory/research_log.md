@@ -24,9 +24,8 @@ Next check = DB date − lead (cadence table) unless a third-party date implies 
 
 | Symbol | DB row | Status at 12-08 | Where to read | Next check |
 |--------|--------|-----------------|---------------|------------|
-| PAYX | 12-18 `Unknown` | No Q2 notice ~06:20 ET 12-08 (IR list newest 10-15; spine, extended search, EDGAR none). The 14d slot (12-04) passed empty; posts ~09:15 ET. Third-party 12-18 is an estimate. | curl investor.paychex.com/news-events/press-releases | **12-09** |
-| LW | 12-17 `Unknown` | No notice 12-08 (spine newest 11-02, extended search, EDGAR no 8-K since 11-15). IR host 403 to curl. Finnhub 01-04 unsupported; third-party 12-18 is an estimate. | extended search / spine / EDGAR CIK 1679273 | **12-09** |
-| CCL | 12-18 `amc` unconfirmed | No Q4 call notice 12-08 (company news page, spine, extended search; only EDGAR 8-K is 11-27 item 5.02). Last yr's Q4 notice was 12-10 for 12-19 (9d), so not overdue. Stored `amc` conflicts with history (results the morning of a 10am ET call): fix time when the notice is read. | spine / extended search for 'Conference Call on Fourth Quarter Earnings' | **12-09** |
+| LW | 12-17 `Unknown` | No notice 12-09 either (IR 403, extended search, GlobeNewswire feed blocked); 12-08: no notice (spine newest 11-02, extended search, EDGAR no 8-K since 11-15). IR host 403 to curl. Finnhub 01-04 unsupported; third-party 12-18 is an estimate. | extended search / spine / EDGAR CIK 1679273 | **12-10** |
+| CCL | 12-18 `amc` unconfirmed | No Q4 call notice 12-09 (company news page newest 12-08 brand PRs, extended search); 12-08: none (company news page, spine, extended search; only EDGAR 8-K is 11-27 item 5.02). Last yr's Q4 notice was 12-10 for 12-19 (9d), so not overdue. Stored `amc` conflicts with history (results the morning of a 10am ET call): fix time when the notice is read. | spine / extended search for 'Conference Call on Fourth Quarter Earnings' | **12-10** |
 | ITUB | 2027-02-03 | Weekday pattern only; hold until a company date is read | EDGAR 6-K list | Q4 wave (early Feb) |
 | BBY | 2026-11-24 (wrong) | Reported 11-24 bmo (audit #7 match); row needs the rolled date back — Ben | — | Ben's fix |
 
@@ -75,6 +74,7 @@ Format: `SYM | date | time | source — session`. (Last pruned 11-29: the 19 row
 | SNPS | 12-08 | amc | PR 11-05, call 2pm PT — 11-24 |
 | CPB | 12-09 | bmo | PR (finviz copy), 7:15am ET release — 11-24 |
 | MTN | 12-09 | amc | PR 11-18, call 5pm ET — 11-24 |
+| PAYX | 12-22 | bmo | company PR 12-08 on IR list (14d lead), before markets open, call 9:30am ET — 12-09 |
 | ORCL | 12-14 | amc | company PR 12-07 (investor.oracle.com), release after the close, call 4pm CT — 12-08 |
 | TTC | 12-16 | bmo | BW PR 11-23 (financialcontent copy), release ~7:30am CT (DB had amc) — 12-02 |
 | JBL | 12-16 | bmo | company RSS PR 12-02 'Earnings Announcement Set', before the market opens, call 8:30am ET — 12-03 |
@@ -92,6 +92,11 @@ Format: `SYM | date | time | source — session`. (Last pruned 11-29: the 19 row
 ---
 
 # Research Sessions (newest first)
+
+## 2026-12-09 (Wed) 06:12 ET
+- PAYX: confirmed 12-22 bmo (IR press-release list: PR 12-08, before open, call 9:30am ET). DB right, Finnhub 12-17 wrong. IR URL saved, dispute closed.
+- LW: no Q2 notice (IR 403, extended search, feeds). Carry to 12-10. Last yr call 12-19 10am ET.
+- CCL: no Q4 call notice (last yr posted 12-10 for 12-19). Carry to 12-10; fix time when read.
 
 ## Session 2026-12-08 (Tue) 06:12 ET — 4 queued, 1 confirmed
 
