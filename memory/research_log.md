@@ -24,8 +24,7 @@ Next check = DB date − lead (cadence table) unless a third-party date implies 
 
 | Symbol | DB row | Status at 12-08 | Where to read | Next check |
 |--------|--------|-----------------|---------------|------------|
-| LW | 12-17 `Unknown` | No notice 12-09 either (IR 403, extended search, GlobeNewswire feed blocked); 12-08: no notice (spine newest 11-02, extended search, EDGAR no 8-K since 11-15). IR host 403 to curl. Finnhub 01-04 unsupported; third-party 12-18 is an estimate. | extended search / spine / EDGAR CIK 1679273 | **12-10** |
-| CCL | 12-18 `amc` unconfirmed | No Q4 call notice 12-09 (company news page newest 12-08 brand PRs, extended search); 12-08: none (company news page, spine, extended search; only EDGAR 8-K is 11-27 item 5.02). Last yr's Q4 notice was 12-10 for 12-19 (9d), so not overdue. Stored `amc` conflicts with history (results the morning of a 10am ET call): fix time when the notice is read. | spine / extended search for 'Conference Call on Fourth Quarter Earnings' | **12-10** |
+| LW | 12-17 `Unknown` | No notice 12-10 (finviz news list newest company PR 11-02, spine, extended search; IR 403; Chrome not connected). Q1 notice came 28d ahead, so overdue; noted to Ben. Finnhub 01-04 unsupported; third-party 12-18 is an estimate. | finviz.com/quote.ashx?t=LW (`curl -L`, browser UA) / spine / extended search | **12-11** |
 | ITUB | 2027-02-03 | Weekday pattern only; hold until a company date is read | EDGAR 6-K list | Q4 wave (early Feb) |
 | BBY | 2026-11-24 (wrong) | Reported 11-24 bmo (audit #7 match); row needs the rolled date back — Ben | — | Ben's fix |
 
@@ -87,11 +86,17 @@ Format: `SYM | date | time | source — session`. (Last pruned 11-29: the 19 row
 | NKE | 12-17 | amc | company RSS PR 11-20, release ~1:15pm PT after close — 12-03 |
 | GIS | 12-17 | bmo | company RSS PR 11-19 "to Webcast Fiscal 2027 Second Quarter Earnings Results on December 17, 2026" (28d lead); release that morning, Q&A 8am CT — 12-01 |
 | DRI | 12-18 | bmo | company feed PR 11-18 "to Release Fiscal 2027 Second Quarter Results on December 18, 2026"; bmo from 07:00 ET pattern — 11-30 |
+| CCL | 12-18 | bmo | PRNewswire PR 12-09 (carnivalcorp.com + newswire copy), call 10am EST, results that morning (DB had amc) — 12-10 |
 | CAG | 2027-01-06 | bmo | PRNewswire PR 12-04, issued that morning, Q&A 9:30am ET — 12-07 |
 
 ---
 
 # Research Sessions (newest first)
+
+## 2026-12-10 (Thu) 06:13 ET — 2 queued, 1 confirmed
+
+- **CCL 12-18 `bmo`** (stored `amc` fixed). PR 12-09: call 10am EST, results expected that morning. Headline page on carnivalcorp.com; body read in the newswire copy. IR URL saved; no dispute row.
+- **LW held:** no Q2 notice; 28d lead last quarter makes it overdue. Dispute left open. Added to notes_for_ben.
 
 ## 2026-12-09 (Wed) 06:12 ET
 - PAYX: confirmed 12-22 bmo (IR press-release list: PR 12-08, before open, call 9:30am ET). DB right, Finnhub 12-17 wrong. IR URL saved, dispute closed.

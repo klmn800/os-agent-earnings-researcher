@@ -10,6 +10,13 @@ unchanged there, so the pointers below are searchable); items closed since are a
 
 ## Open
 
+### ⚠ LW 12-17 is not a company date — 12-10
+
+Calendar says 12-17 (time Unknown), Finnhub 01-04, third-party estimates 12-18. As of 12-10 06:13 ET I found no company
+notice of the Q2 date (finviz news list, stocktitan, search). Last quarter's notice came 28 days ahead (09-08 → 10-06), so
+this one is late by that measure. Don't treat 12-17 as reliable for LW until it is confirmed. I recheck 12-11.
+LW's IR site returns 403 to scripts and the Chrome extension was not connected.
+
 ### ⚠ BBY's calendar row is wrong, and passed confirmed rows aren't rolling forward — 11-25, updated 11-29
 
 **BBY (needs a fix by you).** BBY reported 11-24. The 11-25 morning refresh had already rolled its row to the next quarter
